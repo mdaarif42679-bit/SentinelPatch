@@ -1,0 +1,85 @@
+{
+  "_meta": {
+    "description": "SMALL ORIGINAL DEMO SAMPLE written for SentinelPatch. NOT the 600-row Adaption dataset 'code_security_remediation'.",
+    "record_count": 6,
+    "schema": [
+      "programming_language",
+      "source_code",
+      "vulnerability_detected",
+      "cwe_id",
+      "severity",
+      "root_cause_explanation",
+      "patched_code",
+      "category",
+      "difficulty"
+    ]
+  },
+  "examples": [
+    {
+      "programming_language": "python",
+      "source_code": "cur.execute(f\"SELECT * FROM users WHERE name = '{name}'\")",
+      "vulnerability_detected": "SQL injection via f-string",
+      "cwe_id": "CWE-89",
+      "severity": "Critical",
+      "root_cause_explanation": "User input is embedded in SQL text, so it can change the query.",
+      "patched_code": "cur.execute(\"SELECT * FROM users WHERE name = ?\", (name,))",
+      "category": "sql_injection",
+      "difficulty": "easy"
+    },
+    {
+      "programming_language": "javascript",
+      "source_code": "el.innerHTML = req.query.name;",
+      "vulnerability_detected": "DOM XSS via innerHTML",
+      "cwe_id": "CWE-79",
+      "severity": "High",
+      "root_cause_explanation": "Untrusted data is parsed as HTML.",
+      "patched_code": "el.textContent = req.query.name;",
+      "category": "xss",
+      "difficulty": "easy"
+    },
+    {
+      "programming_language": "java",
+      "source_code": "Runtime.getRuntime().exec(\"ping \" + host);",
+      "vulnerability_detected": "OS command injection",
+      "cwe_id": "CWE-78",
+      "severity": "Critical",
+      "root_cause_explanation": "The command string includes untrusted input.",
+      "patched_code": "new ProcessBuilder(\"ping\", host).start();",
+      "category": "command_injection",
+      "difficulty": "medium"
+    },
+    {
+      "programming_language": "python",
+      "source_code": "API_KEY = \"abc123example\"",
+      "vulnerability_detected": "Hardcoded credential",
+      "cwe_id": "CWE-798",
+      "severity": "High",
+      "root_cause_explanation": "A secret is committed in source code.",
+      "patched_code": "API_KEY = os.environ[\"API_KEY\"]",
+      "category": "hardcoded_credentials",
+      "difficulty": "easy"
+    },
+    {
+      "programming_language": "javascript",
+      "source_code": "fs.readFile(\"./uploads/\" + req.query.file, cb);",
+      "vulnerability_detected": "Path traversal",
+      "cwe_id": "CWE-22",
+      "severity": "High",
+      "root_cause_explanation": "A user-supplied name can contain ../ sequences.",
+      "patched_code": "fs.readFile(safeJoin(\"./uploads/\", req.query.file), cb);",
+      "category": "path_traversal",
+      "difficulty": "medium"
+    },
+    {
+      "programming_language": "python",
+      "source_code": "doc = Document.query.get(request.args[\"doc_id\"])",
+      "vulnerability_detected": "Missing ownership check (IDOR)",
+      "cwe_id": "CWE-639",
+      "severity": "High",
+      "root_cause_explanation": "The record is fetched by a client-supplied ID with no authorization check.",
+      "patched_code": "doc = Document.query.get(request.args[\"doc_id\"])\nif doc.owner_id != current_user.id:\n    abort(403)",
+      "category": "broken_access_control",
+      "difficulty": "medium"
+    }
+  ]
+}

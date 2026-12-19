@@ -1,0 +1,8 @@
+Flask>=3.0
+python-dotenv>=1.0
+pytest>=7.4
+
+# Optional: only needed to run a fine-tuned model (see docs/model_training.md)
+# transformers>=4.40
+# torch>=2.2
+# peft>=0.10

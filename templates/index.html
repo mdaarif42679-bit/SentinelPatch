@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SentinelPatch – AI-Powered Secure Code Refactoring</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="top">
+    <h1>SentinelPatch</h1>
+    <p>Find common vulnerabilities, understand the cause, and review a safer patch.</p>
+    <span id="engine" class="badge">Engine: checking…</span>
+  </header>
+  <main class="grid">
+    <section class="panel" aria-labelledby="in-h">
+      <h2 id="in-h">Code input</h2>
+      <div class="row">
+        <label>Language
+          <select id="language">
+            {% for l in languages %}<option value="{{ l }}">{{ l|capitalize }}</option>{% endfor %}
+          </select>
+        </label>
+        <label>Vulnerability category
+          <select id="category">
+            <option value="auto">Scan for all categories</option>
+            {% for key, name in categories.items() %}<option value="{{ key }}">{{ name }}</option>{% endfor %}
+          </select>
+        </label>
+      </div>
+      <label for="code" class="sr">Source code</label>
+      <textarea id="code" spellcheck="false" placeholder="Paste Python, JavaScript or Java code here. It is analyzed as text and never executed."></textarea>
+      <div class="row actions">
+        <button id="analyze" class="primary">Analyze code</button>
+        <button id="example" type="button">Load example</button>
+        <button id="clear" type="button">Clear input</button>
+      </div>
+      <p id="error" class="error" role="alert" hidden></p>
+    </section>
+
+    <section class="panel" aria-labelledby="res-h" aria-live="polite">
+      <h2 id="res-h">Analysis</h2>
+      <p id="empty" class="muted">Paste code and select Analyze code. Results appear here.</p>
+      <div id="results" hidden>
+        <p id="status" class="status"></p>
+        <div id="findings"></div>
+        <p id="model-note" class="muted"></p>
+        <ul id="limits" class="muted small"></ul>
+      </div>
+    </section>
+
+    <section class="panel wide" id="compare" aria-labelledby="cmp-h" hidden>
+      <div class="row between">
+        <h2 id="cmp-h">Before and after</h2>
+        <button id="copy" type="button">Copy patched code</button>
+      </div>
+      <div class="diff">
+        <div><h3>Original</h3><div id="before" class="code" tabindex="0"></div></div>
+        <div><h3>Suggested patch</h3><div id="after" class="code" tabindex="0"></div></div>
+      </div>
+      <ul id="changes" class="small"></ul>
+      <p id="disclaimer" class="muted small"></p>
+      <div id="model-out" hidden>
+        <h3>Model suggestion (unverified)</h3>
+        <pre id="model-text" class="code pre"></pre>
+      </div>
+    </section>
+  </main>
+  <footer>SentinelPatch is a defensive aid for developers. It does not guarantee that code is secure.</footer>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
